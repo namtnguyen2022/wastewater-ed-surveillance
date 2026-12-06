@@ -1,0 +1,37 @@
+[
+  {
+    "path": "data/raw/ed_respiratory_daily.csv",
+    "bytes": 11873569,
+    "sha256": "73f7aec62f82bbff3f35254ec843e038750e14d255dc18c7830e8cc1b4468ea7"
+  },
+  {
+    "path": "data/raw/wastewater_wval.csv",
+    "bytes": 59044830,
+    "sha256": "be93d4f51fec459f83b0841baf3cf8047c209081d9ae20823c42c02e4d101a69"
+  },
+  {
+    "path": "data/raw/_download_manifest.json",
+    "bytes": 315,
+    "sha256": "29812c3460f920a827ccb0b0296c5348acfb753d6ded327b88e12a07054c2aba"
+  },
+  {
+    "path": "data/raw_vintage_20261021/ed_hsa_weekly.csv",
+    "bytes": 145578922,
+    "sha256": "c5a017f4d3ba9a3d66f4d14b9e14a0069720b56a921b0fa5d5fc5706c5a154d6"
+  },
+  {
+    "path": "data/raw_vintage_20261021/ed_respiratory_daily.csv",
+    "bytes": 13763533,
+    "sha256": "9bf466026a112e852765de6ec714ab733642cb65593867c5ded4322056e6f7b4"
+  },
+  {
+    "path": "data/raw_vintage_20261021/wastewater_wval.csv",
+    "bytes": 64391488,
+    "sha256": "0f2acaf91f1d7f3377c834d3ef2cc4427404bd02b0696a41265914968517fa01"
+  },
+  {
+    "path": "data/raw_vintage_20261021/_download_manifest.json",
+    "bytes": 737,
+    "sha256": "a0e88d18acb3752934e8e708f5da96d6fd220dfc707f64c9bed8d962e943271e"
+  }
+]

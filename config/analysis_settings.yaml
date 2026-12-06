@@ -1,0 +1,45 @@
+# Central knobs for the pipeline. Scripts should read from here, not hardcode.
+
+study_period:
+  start_date: "2022-10-01"   # first wastewater week_end (Sat) on/after 2022-09-25,
+                              # the actual start of the NSSP ED dataset (not wastewater
+                              # ramp-up, which was the wrong constraint - confirmed via
+                              # 01_inspect_sources.R against the live API)
+  end_date: "2026-06-13"      # trimmed from raw max (2026-06-20) for reporting lag;
+                              # computed by 03_wastewater_coverage.R, see
+                              # reports/coverage_decision_memo.md
+
+geography:
+  unit: state                 # state-week-pathogen; no HHS-region rollup planned
+
+coverage:
+  primary_min_sites_per_state_week: 3
+  sensitivity_min_sites_per_state_week: [1, 3, 5]
+
+lags:
+  weeks: [0, 1, 2, 3]
+
+pathogens:
+  - COVID-19
+  - Influenza A
+  - RSV
+
+analysis:
+  correlation_method: spearman   # bounded/ordinal-ish activity levels, not assumed linear
+  # fixest (R) syntax: FE go after "|". week_number is the epiweek column
+  # already in the processed data (renamed from the original week_of_year
+  # placeholder to match what 04_build_ed_weekly.R actually produces).
+  fixed_effects_formula: "ed_percent_visits ~ wval_lagN | state + week_number"
+  fixed_effects_cluster_se_by: state   # panel data - weekly obs within state are serially correlated
+
+wastewater_aggregation:
+  # site_wval (raw) is NOT used: CDC's own field dictionary confirms its
+  # cut-offs are pathogen-specific and it is heavily right-skewed with
+  # genuine extreme outliers for Influenza A/RSV (up to ~10^11), which blow
+  # up a population-weighted mean. site_wval_category is CDC's own ordinal,
+  # pathogen-normalized bucketing (Very Low..Very High) - recoded 1-5 here
+  # and used as "wval" instead. See reports/coverage_decision_memo.md.
+  exposure_source_column: site_wval_category
+  ordinal_recode: {"Very Low": 1, "Low": 2, "Moderate": 3, "High": 4, "Very High": 5}
+  site_to_state_week_method: population_weighted_mean
+  weight_column: population_served

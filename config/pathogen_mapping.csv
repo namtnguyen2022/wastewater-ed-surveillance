@@ -1,0 +1,5 @@
+ed_pathogen,wastewater_pathogen_target,standard_label,include_in_study
+COVID,SARS-CoV-2,COVID-19,TRUE
+Influenza,Influenza A virus,Influenza A,TRUE
+RSV,RSV,RSV,TRUE
+ARI,,,FALSE
